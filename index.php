@@ -213,7 +213,7 @@ if(!empty($_SESSION["user_id"])){
                     $result = mysqli_query($conn, $sql);
                     if(mysqli_num_rows($result) > 0){
                         while($row = mysqli_fetch_assoc($result)){
-                    ?>
+                    ?>  
                     <div class="col-6 col-md-3">
                         <a href="product-detail.php?id=<?php echo $row['id']; ?>" class="product-link">
                             <div class="product-card">
