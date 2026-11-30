@@ -1,0 +1,32 @@
+<style>
+  .footer{
+    background-color: #D7E8FF;
+  }
+</style>
+
+<footer class="border-top footer text-muted">
+    <div class="container d-flex justify-content-between align-items-center py-3">
+        <span>
+            &copy; 2026 <strong>UTHM MerchHub</strong>
+        </span>
+
+        <span id="currentTime" class="small fw-bold text-secondary"></span>
+
+    </div>
+</footer>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+
+<script>
+    // Script to update the time in the footer
+    function updateClock() {
+        const now = new Date();
+        const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        const dateString = now.toLocaleDateString();
+        document.getElementById('currentTime').textContent = dateString + " | " + timeString;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+</script>
